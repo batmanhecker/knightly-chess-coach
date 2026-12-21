@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <meta name="description" content="A thoughtful, personal training plan to help you improve at chess.">
+    <link rel="icon" href="data:,">
+    <title>Knightly — Your chess training ground</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Knightly home" data-view="overview">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>knightly<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="training"><span class="nav-icon">◉</span>Daily training<span class="nav-count">4</span></button>
+          <button class="nav-item" data-view="courses"><span class="nav-icon">▤</span>Courses</button>
+          <button class="nav-item" data-view="openings"><span class="nav-icon">♜</span>Openings</button>
+          <button class="nav-item" data-view="endgames"><span class="nav-icon">♔</span>Endgames</button>
+          <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span>My progress</button>
+        </nav>
+
+        <div class="sidebar-label library-label">YOUR LIBRARY</div>
+        <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span>Saved lessons</button>
+
+        <div class="sidebar-spacer"></div>
+        <div class="streak-card">
+          <span class="streak-flame">✦</span>
+          <div><strong><span id="streak-count">3</span> day streak</strong><small>Keep your momentum going</small></div>
+          <span class="streak-arrow">›</span>
+        </div>
+        <button class="profile-button" data-view="progress">
+          <span class="avatar">A</span>
+          <span class="profile-copy"><strong>Alex Morgan</strong><small>Club player · 1240</small></span>
+          <span class="profile-menu">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>My space</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="today-date" id="today-date"></span>
+            <button class="icon-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+            <span class="avatar small-avatar">A</span>
+          </div>
+        </header>
+
+        <div id="dashboard-view">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-spark">✳</span> YOUR PERSONAL TRAINING GROUND</p>
+              <h1>Good morning, Alex <span class="wave">✦</span></h1>
+              <p class="welcome-subtitle">A little practice today. A stronger player tomorrow.</p>
+            </div>
+            <button class="button button-dark" data-action="start-session">Start today's training <span>↗</span></button>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="left-column">
+              <article class="card progress-card">
+                <div class="progress-heading">
+                  <div><p class="card-kicker">YOUR WEEKLY RHYTHM</p><h2>You're building a habit.</h2></div>
+                  <button class="text-button" data-view="progress">Full report <span>→</span></button>
+                </div>
+                <div class="rhythm-content">
+                  <div class="week-chart" aria-label="Training activity this week">
+                    <div class="chart-bars">
+                      <div class="chart-column"><span class="bar bar-1"><i></i></span><small>M</small></div>
+                      <div class="chart-column"><span class="bar bar-2"><i></i></span><small>T</small></div>
+                      <div class="chart-column"><span class="bar bar-3"><i></i></span><small>W</small></div>
+                      <div class="chart-column"><span class="bar bar-4"><i></i></span><small>T</small></div>
+                      <div class="chart-column"><span class="bar bar-5"><i></i></span><small>F</small></div>
+                      <div class="chart-column"><span class="bar bar-6"><i></i></span><small>S</small></div>
+                      <div class="chart-column"><span class="bar bar-7"><i></i></span><small>S</small></div>
+                    </div>
+                    <div class="chart-caption"><span><i class="legend-dot"></i> Minutes practiced</span><strong>4 of 7 days</strong></div>
+                  </div>
+                  <div class="weekly-goal">
+                    <div class="goal-ring"><div><strong id="minutes-count">80</strong><small>of 120 min</small></div></div>
+                    <div class="goal-caption"><strong>Weekly goal</strong><span>You're <b id="goal-percent">67%</b> of the way there</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <section class="training-section" id="daily-training">
+                <div class="section-heading">
+                  <div><p class="card-kicker">MADE FOR YOUR LEVEL</p><h2>Today's training</h2></div>
+                  <span class="plan-time">~ 25 min</span>
+                </div>
+                <div class="training-list">
+                  <article class="training-item">
+                    <div class="training-icon tactics-icon">♞</div>
+                    <div class="training-copy"><span class="item-tag tag-purple">TACTICS · 8 MIN</span><h3>Spot the winning move</h3><p>Train your eye to find the fork before it finds you.</p></div>
+                    <div class="training-end"><span class="item-status" id="puzzle-status">4 puzzles</span><button class="round-arrow" aria-label="Start tactics" data-action="start-puzzle">↗</button></div>
+                  </article>
+                  <article class="training-item">
+                    <div class="training-icon lesson-icon">◈</div>
+                    <div class="training-copy"><span class="item-tag tag-green">LESSON · 10 MIN</span><h3>Take control of the center</h3><p>Build a strong opening without memorizing lines.</p></div>
+                    <div class="training-end"><span class="item-status">Part 2 of 5</span><button class="round-arrow" aria-label="Open center control lesson" data-action="open-lesson">↗</button></div>
+                  </article>
+                  <article class="training-item">
+                    <div class="training-icon review-icon">⌕</div>
+                    <div class="training-copy"><span class="item-tag tag-orange">REVIEW · 7 MIN</span><h3>Review your last game</h3><p>Find one moment that could have changed everything.</p></div>
+                    <div class="training-end"><span class="item-status">1 game ready</span><button class="round-arrow" aria-label="Review last game" data-action="review-game">↗</button></div>
+                  </article>
+                </div>
+              </section>
+            </div>
+
+            <div class="right-column">
+              <article class="card puzzle-card" id="puzzle-card">
+                <div class="puzzle-topline"><span class="card-kicker">DAILY PUZZLE</span><span class="difficulty"><i></i> CLUB</span></div>
+                <h2>Can you win a piece?</h2>
+                <p class="puzzle-instruction" id="puzzle-message">White to move. Find the winning capture.</p>
+                <div class="board-wrap">
+                  <div class="rank-labels" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                  <div class="chessboard" id="chessboard" role="grid" aria-label="Chess puzzle board"></div>
+                  <div class="file-labels" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+                </div>
+                <div class="board-footer"><span><i class="turn-dot"></i> White to move</span><button class="hint-button" id="hint-button">Need a hint? <span>↗</span></button></div>
+              </article>
+
+              <article class="card focus-card">
+                <div class="focus-symbol">✳</div>
+                <div class="focus-copy"><span class="card-kicker">YOUR FOCUS</span><h3>Think before you move.</h3><p>Take a breath, look for checks, captures, and threats.</p><button class="text-button" data-view="courses">Explore the course <span>→</span></button></div>
+                <span class="focus-watermark">♞</span>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <section class="alternate-view hidden" id="alternate-view" aria-live="polite"></section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
